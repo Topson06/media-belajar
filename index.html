@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Petualangan Sistem Pencernaan Manusia v3.2</title>
+  <!-- Google Fonts: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="speech-pill" id="speechPill" role="status" aria-live="polite">
+    <span class="speech-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span>Sedang membacakan…</span>
+    <button type="button" id="btnSpeechStop">Berhenti</button>
+  </div>
+
+  <div class="app-container">
+
+    <!-- ===================================================================
+         STAGE NAVIGATION BAR
+         =================================================================== -->
+    <div id="stageNavWrapper" class="stage-nav-wrapper">
+      <nav class="stage-nav" aria-label="Navigasi Tahap Belajar">
+        <div class="nav-left">
+          <button type="button" class="btn-icon" id="btnBackCover" title="Kembali ke Halaman Cover">
+            <span class="v-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            <span>Cover</span>
+          </button>
+        </div>
+
+        <div class="nav-tabs">
+          <button type="button" class="stage-tab active" data-target="view-explore" id="tab-explore">
+            <span class="stage-badge">1</span> Jelajah &amp; Simulasi
+          </button>
+          <button type="button" class="stage-tab" data-target="view-game" id="tab-game">
+            <span class="stage-badge">2</span> Susun Organ
+          </button>
+          <button type="button" class="stage-tab" data-target="view-detective" id="tab-detective">
+            <span class="stage-badge">3</span> Misi Detektif
+          </button>
+          <button type="button" class="stage-tab" data-target="view-quiz" id="tab-quiz">
+            <span class="stage-badge">4</span> Kuis Refleksi
+          </button>
+        </div>
+
+        <div class="nav-right">
+          <button type="button" class="points-pill" id="btnOpenRecap" title="Lihat Lencana, Rekap & Sertifikat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+            <span id="navPoints">0 Poin</span>
+          </button>
+          <button type="button" class="btn-icon" id="btnMuteToggle" aria-pressed="false" title="Matikan / Nyalakan Suara">
+            <span class="v-icon" id="muteIcon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>
+            </span>
+            <span id="muteLabel">Suara</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ===================================================================
+         HALAMAN COVER
+         =================================================================== -->
+    <section id="view-cover" class="view active">
+      <div class="card cover-card">
+        <div class="cover-bg-blob blob-1"></div>
+        <div class="cover-bg-blob blob-2"></div>
+
+        <div class="cover-content">
+          <div class="cover-pill">
+            <span class="v-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 6.5c2.8-2 7 0 6.5 5.5-.4 4.8-3.4 8-6.5 7.4-3.1.6-6.1-2.6-6.5-7.4C5 6.5 9.2 4.5 12 6.5z" fill="#e11d48" stroke="#9f1239" stroke-width="1.6"/><path d="M12 6.5q.5-2.5 1.8-3.8" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/><path d="M12.6 4.4c2.2-1.8 4.8-.6 4 1.4-1.4.6-3 .2-4-1.4z" fill="#22c55e" stroke="#15803d" stroke-width="1.2"/></svg>
+            </span>
+            <span>Media Pembelajaran Interaktif IPAS Kelas VI SD (Fase C)</span>
+          </div>
+
+          <div class="cover-mascot-wrap" id="coverMascotContainer"></div>
+
+          <h1 class="cover-title">Petualangan Sistem Pencernaan Manusia</h1>
+          <p class="cover-subtitle">
+            Halo, aku <strong>Si Apel Segar</strong>! Yuk ikuti petualangan lengkap menjelajahi tubuh manusia, menyusun organ bertingkat, memecahkan kasus kesehatan, dan meraih Sertifikat Ahli Pencernaan!
+          </p>
+
+          <div class="mission-grid">
+            <div class="mission-card">
+              <div class="mission-num">1</div>
+              <h3>Jelajah &amp; Simulasi</h3>
+              <p>Eksplorasi 11 organ, amati proses mekanis-kimiawi, dan jawab cek pemahaman simulasi.</p>
+            </div>
+            <div class="mission-card">
+              <div class="mission-num">2</div>
+              <h3>Susun Organ (2 Level)</h3>
+              <p>Tantangan bertingkat: Pengenalan letak organ hingga Urutan Perjalanan Makanan.</p>
+            </div>
+            <div class="mission-card">
+              <div class="mission-num">3</div>
+              <h3>Misi Detektif</h3>
+              <p>Pecahkan 4 kasus kesehatan pencernaan sehari-hari dan temukan solusi sehatnya.</p>
+            </div>
+            <div class="mission-card">
+              <div class="mission-num">4</div>
+              <h3>Kuis &amp; Sertifikat</h3>
+              <p>Kerjakan soal variatif (PG, Benar/Salah, Urutan, Kasus) untuk meraih lencana &amp; sertifikat!</p>
+            </div>
+          </div>
+
+          <div class="cover-actions">
+            <button type="button" class="btn-primary" id="btnStartAdventure">
+              <span>Mulai Petualangan</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn-secondary" id="btnCoverSpeak">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              Dengarkan Pengantar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAHAP 1: JELAJAH ORGAN & SIMULASI PROSES (view-explore)
+         =================================================================== -->
+    <section id="view-explore" class="view">
+      <div class="explore-grid">
+        <!-- KOLOM KIRI: PETA TUBUH INTERAKTIF & SIMULASI -->
+        <div class="card body-map-card">
+          <div class="section-header">
+            <h2>
+              <span class="v-icon" style="color: var(--primary);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+              </span>
+              Tahap 1: Peta 11 Organ &amp; Simulasi
+            </h2>
+            <p>Klik organ untuk detail lengkap, atau jalankan simulasi perjalanan makanan di bawah ini.</p>
+          </div>
+
+          <div class="journey-bar">
+            <div class="journey-top">
+              <div class="journey-status">
+                <span class="status-dot" id="journeyDot"></span>
+                <span id="journeyOrganLabel">Siap berangkat dari Mulut</span>
+              </div>
+              <div class="journey-controls">
+                <button type="button" class="btn-mini btn-mini-play" id="btnJourneyStart">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Mulai
+                </button>
+                <button type="button" class="btn-mini btn-mini-pause" id="btnJourneyPause">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  Jeda
+                </button>
+                <button type="button" class="btn-mini btn-mini-reset" id="btnJourneyReset">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  Ulang
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-toolbar">
+            <div class="chart-legend" aria-label="Keterangan warna label">
+              <span class="lg-saluran"><i></i>Saluran pencernaan</span>
+              <span class="lg-pelengkap"><i></i>Organ pelengkap</span>
+            </div>
+            <button type="button" class="btn-toggle" id="btnToggleLabels" aria-pressed="true" title="Tampilkan atau sembunyikan nama organ">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+              Nama organ
+            </button>
+          </div>
+
+          <!-- SVG Tubuh Manusia dengan 11 Organ -->
+          <div class="svg-stage">
+            <svg id="exploreSvg" class="body-svg" viewBox="-112 0 608 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta 11 Organ Pencernaan Manusia">
+              <defs>
+                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fde2d2" />
+                  <stop offset="50%" stop-color="#ffefe6" />
+                  <stop offset="100%" stop-color="#f8cfb8" />
+                </linearGradient>
+                <linearGradient id="torsoInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff8f5" />
+                  <stop offset="100%" stop-color="#fceae6" />
+                </linearGradient>
+                <linearGradient id="orangeOrgan" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ea580c" />
+                  <stop offset="55%" stop-color="#fb923c" />
+                  <stop offset="100%" stop-color="#f97316" />
+                </linearGradient>
+                <radialGradient id="liverPink" cx="35%" cy="35%" r="72%">
+                  <stop offset="0%" stop-color="#fb7185" />
+                  <stop offset="55%" stop-color="#e11d48" />
+                  <stop offset="100%" stop-color="#9f1239" />
+                </radialGradient>
+                <radialGradient id="stomachPink" cx="42%" cy="42%" r="68%">
+                  <stop offset="0%" stop-color="#fbcfe8" />
+                  <stop offset="58%" stop-color="#f472b6" />
+                  <stop offset="100%" stop-color="#db2777" />
+                </radialGradient>
+                <radialGradient id="gallGreen" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#86efac" />
+                  <stop offset="55%" stop-color="#22c55e" />
+                  <stop offset="100%" stop-color="#15803d" />
+                </radialGradient>
+                <radialGradient id="pancreasYellow" cx="40%" cy="40%" r="70%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="60%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#ca8a04" />
+                </radialGradient>
+                <radialGradient id="smallIntPink" cx="50%" cy="50%" r="65%">
+                  <stop offset="0%" stop-color="#fda4af" />
+                  <stop offset="65%" stop-color="#f43f5e" />
+                  <stop offset="100%" stop-color="#be123c" />
+                </radialGradient>
+              </defs>
+
+              <g id="exploreBody"></g>
+
+              <g class="organ-shape" data-organ="esophagus" tabindex="0" aria-label="Kerongkongan">
+                <path d="M192,88 Q202,138 205,186 Q207,214 206,238 L219,238 Q220,214 218,186 Q214,138 204,88 Z" fill="url(#orangeOrgan)" stroke="#9a3412" stroke-width="2" />
+                <path d="M198,94 Q207,144 211,232" fill="none" stroke="#ffedd5" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+              </g>
+
+              <g class="organ-shape" data-organ="mouth" tabindex="0" aria-label="Rongga Mulut">
+                <path d="M135,62 Q152,28 188,34 Q204,40 206,68 L206,90 L192,90 L191,78 Q184,82 156,84 Q138,84 137,74 Q158,73 179,70 Q187,60 176,50 Q160,46 135,62 Z" fill="url(#orangeOrgan)" stroke="#9a3412" stroke-width="2" stroke-linejoin="round" />
+                <rect x="139" y="63" width="5.5" height="4.5" rx="1.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6" />
+                <rect x="140" y="75" width="5.5" height="4.5" rx="1.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6" />
+                <path d="M148,72 Q168,64 184,71 Q186,79 166,79 Q150,79 148,72 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.3" />
+              </g>
+
+              <g class="organ-shape" data-organ="stomach" tabindex="0" aria-label="Lambung">
+                <path d="M206,298 Q186,308 184,334 L200,337 Q202,318 218,310 Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.8" />
+                <path d="M210,224 C250,214 294,238 288,288 C282,326 238,334 208,312 C200,304 204,292 216,288 C200,274 194,244 210,224 Z" fill="url(#stomachPink)" stroke="#9d174d" stroke-width="2.2" />
+                <path d="M254,242 Q272,254 274,278" fill="none" stroke="#fce7f3" stroke-width="3.2" stroke-linecap="round" opacity="0.75" />
+              </g>
+
+              <g class="organ-shape" data-organ="pancreas" tabindex="0" aria-label="Pankreas">
+                <path d="M196,318 Q220,305 268,308 Q278,311 272,320 Q250,330 206,331 Q192,329 196,318 Z" fill="url(#pancreasYellow)" stroke="#a16207" stroke-width="1.8" />
+                <path d="M208,321 L262,316 M222,314 L224,326 M242,312 L244,325" fill="none" stroke="#ca8a04" stroke-width="1.3" opacity="0.75" />
+              </g>
+
+              <g class="organ-shape" data-organ="liver" tabindex="0" aria-label="Hati">
+                <path d="M126,266 C120,228 152,206 202,211 C230,214 256,218 262,228 C238,244 210,264 172,278 C148,286 130,280 126,266 Z" fill="url(#liverPink)" stroke="#881337" stroke-width="2.2" />
+                <path d="M196,211 Q198,242 188,268" fill="none" stroke="#881337" stroke-width="1.8" />
+                <path d="M140,240 Q156,224 180,222" fill="none" stroke="#fecdd3" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+              </g>
+
+              <g class="organ-shape" data-organ="gallbladder" tabindex="0" aria-label="Kantong Empedu">
+                <path d="M176,268 L198,260 L202,302" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M148,278 Q146,265 162,263 Q178,263 178,272 Q176,282 158,284 Q149,284 148,278 Z" fill="url(#gallGreen)" stroke="#14532d" stroke-width="1.8" />
+                <path d="M155,270 Q162,267 169,268" fill="none" stroke="#dcfce7" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+              </g>
+
+              <g class="organ-shape" data-organ="smallIntestine" tabindex="0" aria-label="Usus Halus">
+                <ellipse cx="206" cy="396" rx="54" ry="44" fill="#9f1239" opacity="0.16" />
+                <path d="M188,338 C164,340 160,360 182,366 C210,374 252,354 254,372 C256,390 164,378 162,396 C160,414 256,400 254,418 C252,436 166,422 166,438 C166,450 224,442 242,448 C252,452 212,464 178,456 C164,452 152,455 146,454" fill="none" stroke="#9f1239" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M188,338 C164,340 160,360 182,366 C210,374 252,354 254,372 C256,390 164,378 162,396 C160,414 256,400 254,418 C252,436 166,422 166,438 C166,450 224,442 242,448 C252,452 212,464 178,456 C164,452 152,455 146,454" fill="none" stroke="url(#smallIntPink)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <g class="organ-shape" data-organ="appendix" tabindex="0" aria-label="Usus Buntu">
+                <path d="M148,462 Q154,476 162,484 Q164,488 158,488 Q146,478 141,464 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.8" />
+              </g>
+
+              <g class="organ-shape" data-organ="largeIntestine" tabindex="0" aria-label="Usus Besar">
+                <path d="M142,458 L138,342 Q138,326 158,332 Q208,350 262,330 Q280,324 280,344 L274,438 Q272,464 240,476 Q210,484 206,506" fill="none" stroke="#14532d" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M142,458 L138,342 Q138,326 158,332 Q208,350 262,330 Q280,324 280,344 L274,438 Q272,464 240,476 Q210,484 206,506" fill="none" stroke="#22c55e" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M142,458 L138,342 Q138,326 158,332 Q208,350 262,330 Q280,324 280,344 L274,438 Q272,464 240,476 Q210,484 206,506" fill="none" stroke="#15803d" stroke-width="22" stroke-dasharray="2 13" opacity="0.4" />
+                <path d="M142,454 L138,342 Q138,326 158,332 Q208,350 262,330 Q280,324 280,344 L274,438 Q272,464 240,476 Q210,484 206,504" fill="none" stroke="#fde047" stroke-width="3.6" stroke-linecap="round" />
+              </g>
+
+              <g class="organ-shape" data-organ="rectum" tabindex="0" aria-label="Rektum">
+                <path d="M194,504 Q190,522 198,534 L214,534 Q222,522 218,504 Z" fill="#22c55e" stroke="#14532d" stroke-width="2" />
+                <path d="M206,506 L206,528" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
+              </g>
+
+              <g class="organ-shape" data-organ="anus" tabindex="0" aria-label="Anus">
+                <path d="M198,533 L202,548 Q206,552 210,548 L214,533 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.8" />
+              </g>
+
+              <g id="mapLabels"></g>
+
+              <path id="foodJourneyPath"
+                d="M142,72 Q182,66 198,90 Q208,158 212,232 C248,236 276,262 266,294 C256,314 220,312 196,314 C176,326 170,356 192,366 C218,374 252,358 254,374 C256,390 164,380 162,396 C160,412 254,402 254,418 C254,434 168,424 168,440 C168,452 152,456 142,458 L138,342 Q138,326 158,332 Q208,350 262,330 Q280,324 280,344 L274,438 Q272,464 240,476 Q210,484 206,506 L206,546"
+                fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="butt" pointer-events="none" />
+
+              <g id="journeyTrail" pointer-events="none"></g>
+              <g id="journeyFx" pointer-events="none"></g>
+              <g id="foodParticle" style="display: none;" pointer-events="none"><g id="particleShape"></g></g>
+            </svg>
+
+            <div id="organTooltip" class="organ-tooltip">Rongga Mulut</div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: SIMULASI DETAIL, PEMILIH MAKANAN & PROGRES -->
+        <div class="right-stack">
+
+          <!-- PANEL BARU PRD FITUR A: SIMULASI PROSES PENCERNAAN INTERAKTIF -->
+          <div class="card">
+            <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div>
+                <h2>
+                  <span class="v-icon" style="color: var(--primary);">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  Simulasi Proses Pencernaan (7 Tahap)
+                </h2>
+                <p>Klik tiap tahap atau jalankan animasi untuk mempelajari proses &amp; cek pemahamanmu!</p>
+              </div>
+              <button type="button" class="btn-speak" id="btnSimSpeak" title="Bacakan penjelasan tahap ini">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                Bacakan
+              </button>
+            </div>
+
+            <div class="sim-steps-dots" id="simStepTabs"></div>
+
+            <div class="sim-detail-box" id="simDetailBox">
+              <div class="sim-body">
+                <div class="sim-organ-badge" id="simOrganIcon"></div>
+                <div style="flex:1;">
+                  <div style="font-size:1.05rem; font-weight:900; color:var(--primary-darker);" id="simStageTitle">1. Rongga Mulut</div>
+                  <div class="sim-process-tags" id="simProcessTags"></div>
+                  <p style="font-size:0.89rem; font-weight:600; color:var(--text-main);" id="simStageDesc"></p>
+                </div>
+              </div>
+
+              <div class="sim-check-box">
+                <div class="sim-check-q" id="simCheckQ"></div>
+                <div class="sim-check-opts" id="simCheckOpts"></div>
+                <div class="sim-check-fb" id="simCheckFb"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pemilih 3 Karakter Makanan -->
+          <div class="card">
+            <div class="section-header">
+              <h2>
+                <span class="v-icon" style="color: var(--primary);">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                </span>
+                Pilih Karakter Makanan
+              </h2>
+              <p>Amati bagaimana zat gizi berbeda dicerna oleh tubuh:</p>
+            </div>
+
+            <div class="food-tabs" role="tablist">
+              <button type="button" class="food-btn active" data-food="apple">
+                <span class="food-vector-wrap" id="foodArtApple"></span>
+                <span class="food-name">Si Apel Segar</span>
+                <span class="food-nutrient">Serat &amp; Vitamin</span>
+              </button>
+              <button type="button" class="food-btn" data-food="bread">
+                <span class="food-vector-wrap" id="foodArtBread"></span>
+                <span class="food-name">Si Roti Gandum</span>
+                <span class="food-nutrient">Karbohidrat</span>
+              </button>
+              <button type="button" class="food-btn" data-food="chicken">
+                <span class="food-vector-wrap" id="foodArtChicken"></span>
+                <span class="food-name">Si Ayam Panggang</span>
+                <span class="food-nutrient">Protein</span>
+              </button>
+            </div>
+
+            <div class="dialogue-box" id="foodDialogue"></div>
+          </div>
+
+          <!-- Kartu Progres Belajar 11 Organ -->
+          <div class="card">
+            <div class="progress-header">
+              <h2 style="font-size: 1.15rem; font-weight: 900; color: var(--primary-darker); display: flex; align-items: center; gap: 8px;">
+                <span class="v-icon" style="color: var(--primary);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </span>
+                Progres Jelajah 11 Organ
+              </h2>
+              <span class="progress-count" id="progressText">0 / 11 Organ</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="organ-chips" id="organChipsContainer"></div>
+
+            <div class="progress-footer">
+              <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 700;">Progres tersimpan otomatis di perangkatmu</span>
+              <button type="button" class="btn-reset-text" id="btnResetProgress">Reset Progres Organ</button>
+            </div>
+          </div>
+
+          <!-- Banner Perayaan saat 11/11 Organ Selesai -->
+          <div class="celebration-banner" id="celebrationBanner">
+            <h3>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              Hebat! Semua 11 Organ Sudah Dipelajari!
+            </h3>
+            <p>Ayo lanjut ke permainan bertingkat Susun Organ!</p>
+            <button type="button" class="btn-success" id="btnGoToStage2">Lanjut ke Tahap 2: Susun Organ</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAHAP 2: SUSUN ORGAN 2 LEVEL (view-game) - PRD FITUR C
+         =================================================================== -->
+    <section id="view-game" class="view">
+      <div class="card">
+        <div class="game-topbar">
+          <div>
+            <h2 style="font-size: 1.38rem; font-weight: 900; color: var(--primary-darker); display: flex; align-items: center; gap: 9px;">
+              <span class="v-icon" style="color: var(--primary);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              </span>
+              Tahap 2: Permainan Susun Organ (2 Level)
+            </h2>
+            <p id="gameSubtitle" style="font-size: 0.91rem; color: var(--text-muted); font-weight: 600;">
+              Pilih tingkat kesulitan dan selesaikan tantangannya!
+            </p>
+          </div>
+
+          <div class="game-actions">
+            <div class="score-pill" id="gameScorePill">Skor: <span id="gameScore">0</span> / 8</div>
+            <button type="button" class="btn-warning" id="btnGameHint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+              <span id="hintBtnText">Petunjuk</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btnGameReset">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Ulangi
+            </button>
+          </div>
+        </div>
+
+        <!-- PEMILIH 2 LEVEL PERMAINAN -->
+        <div class="level-selector" role="tablist">
+          <button type="button" class="level-btn active" data-level="1" id="lvlBtn1">
+            <span class="lvl-title"><span>Level 1: Pengenalan</span><span id="lvlCheck1"></span></span>
+            <span class="lvl-desc">Susun 8 organ dengan nama &amp; petunjuk penuh</span>
+          </button>
+          <button type="button" class="level-btn" data-level="2" id="lvlBtn2">
+            <span class="lvl-title"><span>Level 2: Urutan Pencernaan</span><span id="lvlCheck2"></span></span>
+            <span class="lvl-desc">Urutkan 7 saluran perjalanan makanan Mulut → Anus</span>
+          </button>
+        </div>
+
+        <!-- AREA LEVEL 1: PETA TUBUH -->
+        <div id="mapGameArea" class="game-grid">
+          <div>
+            <div class="tray-title" id="trayTitle">Daftar 8 Organ Utama</div>
+            <div class="tray-sub" id="traySub">Seret organ ke lingkaran target, atau ketuk organ lalu ketuk target di tubuh.</div>
+
+            <div class="organ-tray" id="organTray"></div>
+
+            <div class="game-feedback" id="gameFeedback"></div>
+
+            <div class="game-win-box" id="gameWinBox">
+              <h3 id="gameWinTitle" style="color: #14532d; font-size: 1.12rem; font-weight: 900; margin-bottom: 6px;"></h3>
+              <p id="gameWinDesc" style="color: #166534; font-size: 0.9rem; font-weight: 700; margin-bottom: 12px;"></p>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="btnNextLevel" style="padding:10px 20px; font-size:0.92rem;">Lanjut Level Berikutnya</button>
+                <button type="button" class="btn-success" id="btnGoToStage3">Lanjut ke Misi Detektif</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="gameSvg" class="body-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" aria-label="Papan Susun Organ">
+              <g id="gameBody"></g>
+
+              <g id="gameDropZones">
+                <g class="drop-zone" data-zone="mouth" transform="translate(170, 68)">
+                  <circle class="zone-ring" r="22" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">1</text>
+                  <g class="zone-vector"></g>
+                </g>
+                <g class="drop-zone" data-zone="esophagus" transform="translate(210, 158)">
+                  <circle class="zone-ring" r="22" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">2</text>
+                  <g class="zone-vector"></g>
+                </g>
+                <g class="drop-zone" data-zone="liver" transform="translate(162, 246)">
+                  <circle class="zone-ring" r="24" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">3</text>
+                  <g class="zone-vector"></g>
+                </g>
+                <g class="drop-zone" data-zone="stomach" transform="translate(248, 266)">
+                  <circle class="zone-ring" r="24" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">4</text>
+                  <g class="zone-vector"></g>
+                </g>
+                <g class="drop-zone" data-zone="pancreas" transform="translate(230, 322)">
+                  <circle class="zone-ring" r="21" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">5</text>
+                  <g class="zone-vector"></g>
+                </g>
+                <g class="drop-zone" data-zone="largeIntestine" transform="translate(142, 396)">
+                  <circle class="zone-ring" r="23" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">6</text>
+                  <g class="zone-vector"></g>
+                </g>
+                <g class="drop-zone" data-zone="smallIntestine" transform="translate(216, 404)">
+                  <circle class="zone-ring" r="24" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">7</text>
+                  <g class="zone-vector"></g>
+                </g>
+                <g class="drop-zone" data-zone="rectum" transform="translate(206, 514)">
+                  <circle class="zone-ring" r="21" fill="rgba(185,80,111,0.08)" stroke="#b9506f" stroke-width="2" stroke-dasharray="5 4" />
+                  <text class="zone-label" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#8f3a55">8</text>
+                  <g class="zone-vector"></g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- AREA LEVEL 2: URUTAN PERJALANAN MAKANAN -->
+        <div id="sequenceGameArea" class="sequence-game-wrap">
+          <div class="seq-grid">
+            <div>
+              <div class="tray-title">Pilih Organ (Acak)</div>
+              <div class="tray-sub">Klik organ di bawah ini sesuai urutan perjalanan makanan dari awal hingga akhir!</div>
+              <div class="seq-pool" id="seqPool"></div>
+            </div>
+            <div>
+              <div class="tray-title">Urutan Perjalanan Makanan (1 → 7)</div>
+              <div class="tray-sub">Klik kotak yang sudah terisi jika ingin membatalkan pilihan.</div>
+              <div class="seq-slots" id="seqSlots"></div>
+
+              <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="btnCheckSequence" style="padding:11px 22px; font-size:0.94rem;">Periksa Urutan</button>
+                <button type="button" class="btn-secondary" id="btnClearSequence">Kosongkan</button>
+              </div>
+              <div class="game-feedback" id="seqFeedback"></div>
+              <div class="game-win-box" id="seqWinBox">
+                <h3 style="color:#14532d; font-size:1.12rem; font-weight:900; margin-bottom:6px;">Sempurna! Urutan Pencernaan 100% Benar!</h3>
+                <p style="color:#166534; font-size:0.9rem; font-weight:700; margin-bottom:12px;">Kamu berhasil menyelesaikan semua tantangan Susun Organ. Yuk jadi Detektif Pencernaan!</p>
+                <button type="button" class="btn-success" id="btnSeqToDetective">Lanjut ke Tahap 3: Misi Detektif</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAHAP 3: MISI DETEKTIF PENCERNAAN (view-detective) - PRD FITUR B
+         =================================================================== -->
+    <section id="view-detective" class="view">
+      <div class="card">
+        <div class="game-topbar">
+          <div>
+            <h2 style="font-size: 1.38rem; font-weight: 900; color: var(--primary-darker); display: flex; align-items: center; gap: 9px;">
+              <span class="v-icon" style="color: var(--primary);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              Tahap 3: Misi Detektif Pencernaan
+            </h2>
+            <p style="font-size: 0.91rem; color: var(--text-muted); font-weight: 600;">
+              Analisis 4 kasus kehidupan sehari-hari, temukan organ yang terlibat, dan tentukan solusi sehatnya!
+            </p>
+          </div>
+          <div class="score-pill">Misi Selesai: <span id="detectiveCount">0</span> / 4</div>
+        </div>
+
+        <div class="detective-layout">
+          <div class="mission-list" id="detectiveMissionList"></div>
+
+          <div id="detectiveWorkspace">
+            <div class="case-banner">
+              <div class="case-art" id="caseArt"></div>
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="pill-tag pill-med" id="caseBadge">Misi 1</span>
+                  <button type="button" class="btn-speak" id="btnCaseSpeak">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                    Bacakan Kasus
+                  </button>
+                </div>
+                <h3 id="caseTitle" style="font-size:1.15rem; font-weight:900; color:var(--primary-darker); margin-bottom:4px;"></h3>
+                <p id="caseStory" style="font-size:0.92rem; font-weight:600; color:var(--text-main);"></p>
+              </div>
+            </div>
+
+            <!-- Langkah 1: Identifikasi Organ/Proses -->
+            <div class="detective-step">
+              <h4><span class="step-badge-num">1</span> <span id="step1Question">Organ atau proses apa yang paling berkaitan dengan kasus ini?</span></h4>
+              <div class="detective-options" id="step1Options"></div>
+              <div id="step1Feedback" style="margin-top:8px; font-size:0.86rem; font-weight:800;"></div>
+            </div>
+
+            <!-- Langkah 2: Tentukan Solusi -->
+            <div class="detective-step" id="step2Box" style="opacity:0.55; pointer-events:none;">
+              <h4><span class="step-badge-num">2</span> <span id="step2Question">Apa solusi terbaik untuk mengatasi atau mencegah masalah ini?</span></h4>
+              <div class="detective-options" id="step2Options"></div>
+              <div id="step2Feedback" style="margin-top:8px; font-size:0.86rem; font-weight:800;"></div>
+            </div>
+
+            <!-- Kesimpulan Detektif -->
+            <div class="detective-explain" id="detectiveExplain">
+              <div style="font-size:1rem; font-weight:900; margin-bottom:4px;">Kasus Terpecahkan! Kesimpulan Detektif:</div>
+              <p id="detectiveExplainText"></p>
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="btnNextMission" style="padding:9px 18px; font-size:0.88rem;">Misi Berikutnya</button>
+                <button type="button" class="btn-success" id="btnDetectiveToQuiz" style="display:none;">Lanjut ke Tahap 4: Kuis Refleksi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAHAP 4: KUIS REFLEKSI VARIATIF (view-quiz) - PRD FITUR D
+         =================================================================== -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-container">
+        <div class="card">
+
+          <div id="quizQuestionArea">
+            <div class="quiz-meta">
+              <span style="display: inline-flex; align-items: center; gap: 7px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Tahap 4: Kuis Refleksi Variatif
+              </span>
+              <span id="quizCounter">Soal 1 dari 8</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="quizProgressFill"></div>
+            </div>
+
+            <div class="quiz-badges-row" id="quizBadgesRow"></div>
+            <div class="quiz-case-box" id="quizCaseBox"></div>
+            <div class="quiz-question" id="quizQuestionText"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <!-- Area khusus soal Mengurutkan -->
+            <div id="quizOrderArea" style="display:none;">
+              <p style="font-size:0.86rem; color:var(--text-muted); font-weight:700; margin-bottom:10px;">
+                Gunakan tombol panah atas/bawah untuk mengurutkan dari awal hingga akhir, lalu klik <strong>Periksa Jawaban</strong>.
+              </p>
+              <div class="quiz-order-list" id="quizOrderList"></div>
+              <button type="button" class="btn-primary" id="btnCheckQuizOrder" style="padding:10px 22px; font-size:0.92rem; margin-bottom:14px;">Periksa Jawaban</button>
+            </div>
+
+            <div class="quiz-explanation" id="quizExplanation">
+              <h4 id="quizExpTitle">Pembahasan</h4>
+              <p id="quizExpText"></p>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" class="btn-primary" id="btnQuizNext" style="display: none;"></button>
+            </div>
+          </div>
+
+          <!-- Layar Hasil Akhir Kuis -->
+          <div id="quizResultArea" class="quiz-result">
+            <div class="stars-row" id="resultStars"></div>
+            <div style="width: 145px; height: 145px; margin: 0 auto 8px;" id="resultMascot"></div>
+            <h2 id="resultHeadline" style="font-size: 1.48rem; font-weight: 900; color: var(--primary-darker);"></h2>
+            <div class="result-score-big" id="resultScoreText"></div>
+            <p id="resultMessage" style="color: var(--text-muted); font-weight: 700; max-width: 520px; margin: 0 auto;"></p>
+
+            <div class="result-actions">
+              <button type="button" class="btn-success" id="btnQuizToRecap">Lihat Rekap &amp; Sertifikat</button>
+              <button type="button" class="btn-primary" id="btnQuizRetry">Ulangi Kuis</button>
+              <button type="button" class="btn-secondary" id="btnQuizBackExplore">Kembali ke Jelajah</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         HALAMAN REKAP, LENCANA & SERTIFIKAT DIGITAL (view-recap) - PRD FITUR E
+         =================================================================== -->
+    <section id="view-recap" class="view">
+      <div class="recap-grid">
+        <div class="card">
+          <div class="section-header">
+            <h2>
+              <span class="v-icon" style="color: var(--primary);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              Rekap Progres Belajar
+            </h2>
+            <p>Total Poin Terkumpul: <strong id="recapTotalPoints" style="color:var(--primary-dark);">0 Poin</strong></p>
+          </div>
+
+          <div class="recap-stat-list" id="recapStatList"></div>
+
+          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn-secondary" id="btnRecapBackExplore">Lanjut Belajar</button>
+            <button type="button" class="btn-reset-text" id="btnResetAllData">Reset Semua Progres</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2>
+              <span class="v-icon" style="color: var(--warning);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+              Koleksi Lencana Pencapaian
+            </h2>
+            <p>Selesaikan tiap misi untuk membuka 5 lencana spesial!</p>
+          </div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+      </div>
+
+      <!-- SERTIFIKAT DIGITAL -->
+      <div class="card cert-section">
+        <h2 style="font-size:1.35rem; font-weight:900; color:var(--primary-darker); margin-bottom:4px;">Sertifikat Digital Petualangan Pencernaan</h2>
+        <p id="certStatusMsg" style="font-size:0.92rem; color:var(--text-muted); font-weight:700;"></p>
+
+        <div class="cert-input-row">
+          <input type="text" id="certNameInput" class="cert-input" placeholder="Ketik namamu di sini (opsional)..." maxlength="40" aria-label="Nama untuk sertifikat" />
+          <button type="button" class="btn-success" id="btnDownloadCert">Unduh Sertifikat (PNG)</button>
+          <button type="button" class="btn-secondary" id="btnPrintCert">Cetak Sertifikat</button>
+        </div>
+
+        <div class="cert-frame" id="certFrame">
+          <div class="cert-header-tag">Penghargaan Media Pembelajaran IPAS Kelas VI SD</div>
+          <div class="cert-title">SERTIFIKAT AHLI PENCERNAAN</div>
+          <p style="font-size:0.9rem; font-weight:700; color:var(--text-muted);">Diberikan dengan bangga kepada:</p>
+          <div class="cert-student-name" id="certDisplayName">Petualang Hebat</div>
+          <p class="cert-desc">
+            Telah mengikuti rangkaian belajar <strong>Petualangan Sistem Pencernaan Manusia</strong> meliputi Jelajah &amp; Simulasi 11 Organ, Susun Organ Bertingkat, Misi Detektif Pencernaan, dan Kuis Refleksi.
+          </p>
+          <div style="width:90px; height:90px; margin:0 auto 6px;" id="certMascot"></div>
+          <div class="cert-footer-row">
+            <span>Total Poin: <strong id="certPoints">0</strong></span>
+            <span>Lencana: <strong id="certBadgesCount">0 / 5</strong></span>
+            <span>Skor Kuis Terbaik: <strong id="certBestQuiz">0%</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================
+       MODAL DETAIL ORGAN
+       =================================================================== -->
+  <div id="organModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalOrganName">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="btnCloseModal" aria-label="Tutup Modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="modal-head">
+        <div class="modal-icon" id="modalOrganIcon"></div>
+        <div style="flex:1;">
+          <h3 class="modal-title" id="modalOrganName">Rongga Mulut</h3>
+          <span class="modal-category" id="modalOrganCategory">Saluran Pencernaan</span>
+        </div>
+        <button type="button" class="btn-speak" id="btnModalSpeak">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          Bacakan
+        </button>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>Fungsi Utama</h4>
+          <p id="modalFungsi"></p>
+        </div>
+        <div class="info-box">
+          <h4>Proses Pencernaan</h4>
+          <p id="modalProses"></p>
+        </div>
+        <div class="info-box">
+          <h4>Enzim / Zat Penting</h4>
+          <p id="modalEnzim"></p>
+        </div>
+        <div class="info-box tip">
+          <h4>Fakta Unik &amp; Tips Sehat</h4>
+          <p id="modalTips"></p>
+        </div>
+      </div>
+
+      <div class="modal-nav">
+        <button type="button" class="btn-secondary" id="btnModalPrev">Sebelumnya</button>
+        <span id="modalIndexLabel" style="font-size: 0.86rem; font-weight: 800; color: var(--text-muted);">1 / 11</span>
+        <button type="button" class="btn-secondary" id="btnModalNext">Berikutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       JAVASCRIPT LOGIC (MODULAR & TERINTEGRASI)
+       =================================================================== -->
+  <script src="js/script.js"></script>
+</body>
+</html>
